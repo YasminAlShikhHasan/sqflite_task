@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:sqflite_database/core/sqldb.dart';
 import 'package:sqflite_database/view/home_page.dart';
+import 'package:sqflite_database/view/shopping_list_page.dart';
 
 class AddProduct extends StatefulWidget {
   const AddProduct({super.key});
@@ -20,7 +21,7 @@ class _AddProductState extends State<AddProduct> {
     return Scaffold(
       backgroundColor: Colors.black,
       appBar: AppBar(
-        backgroundColor: Colors.black,
+        backgroundColor: Colors.blueGrey[700],
         title: Padding(
           padding: const EdgeInsets.all(10),
           child: Text(
@@ -40,7 +41,7 @@ class _AddProductState extends State<AddProduct> {
         margin: EdgeInsets.all(20),
         child: Form(
           key: globalKey,
-          child: Column(
+          child: ListView(
             children: [
               Padding(
                 padding: const EdgeInsets.all(10),
@@ -134,7 +135,7 @@ class _AddProductState extends State<AddProduct> {
                         ''');
                       print(response);
                       if (response > 0) {
-                        Navigator.of(context).pushAndRemoveUntil(MaterialPageRoute(builder: (context)=> HomePage()), (route)=>false);
+                        Navigator.of(context).pushAndRemoveUntil(MaterialPageRoute(builder: (context)=> ShoppingListPage()), (route)=>false);
                       }
                     },
                     child: Container(

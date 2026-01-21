@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sqflite_database/view/home_page.dart';
 
 class ShoppingListPage extends StatefulWidget {
   const ShoppingListPage({super.key});
@@ -9,11 +10,11 @@ class ShoppingListPage extends StatefulWidget {
 
 class _ShoppingListPageState extends State<ShoppingListPage> {
   int selectedIndx = 0;
-  final List<Widget> option = <Widget>[
-    Text('Grid'),
-    Text('History'),
-    Text('Settings'),
-  ];
+  final List<Widget> _widgetOptions = <Widget>[
+ const HomePage(),
+   
+];
+  
   void _onItemTapped(int index) {
     setState(() {
       selectedIndx = index;
@@ -22,21 +23,45 @@ class _ShoppingListPageState extends State<ShoppingListPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      bottomNavigationBar: BottomNavigationBar(items: const <BottomNavigationBarItem>[
-        BottomNavigationBarItem(icon:Icon(Icons.window,
-        ),label: 'Grid'),
-         BottomNavigationBarItem(icon:Icon(Icons.history,
-        ),label: 'Grid'),
-         BottomNavigationBarItem(icon:Icon(Icons.settings,
-        ),label: 'Grid'),
-      ],
-      currentIndex: selectedIndx,
-      selectedItemColor: const Color.fromARGB(255, 147, 106, 221),
-      onTap: _onItemTapped,),
+      bottomNavigationBar:  BottomNavigationBar(
+        showSelectedLabels: true,
+        backgroundColor: const Color.fromARGB(255, 42, 55, 61),
+        items: <BottomNavigationBarItem>[
+          BottomNavigationBarItem(
+            label: 'Grid',
+            icon: Icon(Icons.window,color: Colors.white,)
+              
+          ),
+          BottomNavigationBarItem(
+              label: 'History',
+              backgroundColor: Colors.white,
+              icon: Icon(
+                Icons.history,
+              color: Colors.white,)
+              ),
+          BottomNavigationBarItem(
+            label: 'Settings',
+            icon: Icon(Icons.settings,color: Colors.white,)
+               
+          ),
+         
+         
+        ],
+        selectedLabelStyle: TextStyle(color: Colors.purple),
+        unselectedLabelStyle:TextStyle(color: Colors.white), 
+        currentIndex: selectedIndx,
+        onTap: (val) {
+          setState(() {
+            selectedIndx = val;
+          });
+        },
+      ),
+        
       
       backgroundColor: Colors.black,
       appBar: AppBar(
         backgroundColor: const Color.fromARGB(255, 147, 106, 221),
+        centerTitle: true,
         title: Text(
           'Shopping List',
           style: TextStyle(color: Colors.white, fontWeight: FontWeight.w500),
@@ -50,60 +75,10 @@ class _ShoppingListPageState extends State<ShoppingListPage> {
           ),
         ],
       ),
-      body: Container(
-        padding: EdgeInsets.all(20),
-        child: Column(
-          children: [
-            Expanded(
-              child: GridView(
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                ),
-                children: [
-                  SizedBox(
-                    width: 100,
-                    height: 60,
-                    child: Card(
-                      color: Colors.blueGrey,
-                      child: Center(
-                        child: Column(
-                          spacing: 3,
-                          children: [
-                            Align(
-                              alignment: Alignment.topRight,
-                              child: Icon(
-                                Icons.delete,
-                                color: Colors.white,
-                                size: 20,
-                              ),
-                            ),
-                            Text(
-                              'data',
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 20,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
-                            Text(
-                              'data',
-                              style: TextStyle(
-                                color: Colors.grey,
-                                fontSize: 14,
-                                fontWeight: FontWeight.w300,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
+      body:  IndexedStack(
+          index: selectedIndx,
+          children: _widgetOptions,
         ),
-      ),
     );
   }
 }
