@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:sqflite_database/view/add_product.dart';
-import 'package:sqflite_database/view/shopping_list_page.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:sqflite_database/core/cubit/add_post_cubit/post_cubit.dart';
+import 'package:sqflite_database/core/cubit/git_post_cubit/gitpost_cubit.dart';
+import 'package:sqflite_database/view/add_post.dart';
+import 'package:sqflite_database/view/get_all_post.dart';
 
 void main() {
   
@@ -12,7 +15,18 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(debugShowCheckedModeBanner: false, home: ShoppingListPage(),
-    routes: {'addProduct': (context)=> AddProduct()},);
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (context) => GitpostCubit()..gitPOst(),
+        ),
+        BlocProvider(
+          create: (context) => AddPostCubit(),
+        ),
+      ],
+    
+      child: MaterialApp(debugShowCheckedModeBanner: false, home: GetAllPost(),
+      routes: {'addProduct': (context)=>AddPost() },),
+    );
   }
 }
